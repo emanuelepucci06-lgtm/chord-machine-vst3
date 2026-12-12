@@ -2,7 +2,9 @@
 #include "PluginEditor.h"
 
 ChordMachineProcessor::ChordMachineProcessor()
-    : AudioProcessor(BusesProperties())
+    : AudioProcessor(
+        BusesProperties()
+            .withOutput("Output", juce::AudioChannelSet::stereo(), true))
 {
 }
 
