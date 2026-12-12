@@ -14,8 +14,14 @@ public:
 
 bool isBusesLayoutSupported(const BusesLayout& layouts) const override
 {
-    return layouts.getMainOutputChannelSet() == juce::AudioChannelSet::stereo()
-        || layouts.getMainOutputChannelSet() == juce::AudioChannelSet::mono();
+    const auto input = layouts.getMainInputChannelSet();
+    const auto output = layouts.getMainOutputChannelSet();
+
+    if (input != output)
+        return false;
+
+    return output == juce::AudioChannelSet::mono()
+        || output == juce::AudioChannelSet::stereo();
 }
 
     void processBlock(juce::AudioBuffer<float>&, juce::MidiBuffer&) override;
