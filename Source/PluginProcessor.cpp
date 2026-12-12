@@ -8,8 +8,6 @@ ChordMachineProcessor::ChordMachineProcessor()
             .withOutput("Output", juce::AudioChannelSet::stereo(), true))
 {
 }
-{
-}
 
 void ChordMachineProcessor::processBlock(
     juce::AudioBuffer<float>& buffer,
