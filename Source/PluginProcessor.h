@@ -12,10 +12,11 @@ public:
     void prepareToPlay(double, int) override {}
     void releaseResources() override {}
 
-    bool isBusesLayoutSupported(const BusesLayout&) const override
-    {
-        return true;
-    }
+bool isBusesLayoutSupported(const BusesLayout& layouts) const override
+{
+    return layouts.getMainOutputChannelSet() == juce::AudioChannelSet::stereo()
+        || layouts.getMainOutputChannelSet() == juce::AudioChannelSet::mono();
+}
 
     void processBlock(juce::AudioBuffer<float>&, juce::MidiBuffer&) override;
 
