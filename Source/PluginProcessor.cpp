@@ -1,8 +1,9 @@
+
 #include "PluginProcessor.h"
 #include "PluginEditor.h"
 
 ChordMachineProcessor::ChordMachineProcessor()
-    : AudioProcessor(
+    : juce::AudioProcessor(
         BusesProperties()
             .withInput("Input", juce::AudioChannelSet::stereo(), true)
             .withOutput("Output", juce::AudioChannelSet::stereo(), true))
@@ -103,10 +104,12 @@ void ChordMachineProcessor::processBlock(
 
     midiMessages.swapWith(output);
 }
+
 juce::AudioProcessorEditor* ChordMachineProcessor::createEditor()
 {
     return new ChordMachineEditor(*this);
 }
+
 juce::AudioProcessor* JUCE_CALLTYPE createPluginFilter()
 {
     return new ChordMachineProcessor();
