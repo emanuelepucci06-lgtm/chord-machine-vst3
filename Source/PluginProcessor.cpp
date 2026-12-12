@@ -100,7 +100,10 @@ void ChordMachineProcessor::processBlock(
 
     midiMessages.swapWith(output);
 }
-
+juce::AudioProcessorEditor* ChordMachineProcessor::createEditor()
+{
+    return new ChordMachineEditor(*this);
+}
 juce::AudioProcessor* JUCE_CALLTYPE createPluginFilter()
 {
     return new ChordMachineProcessor();
